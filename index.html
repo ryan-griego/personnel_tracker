@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shift Summary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div class="header-top">
+          <h1 class="app__title">Shift Summary</h1>
+          <button id="checklistToggle" class="btn btn--checklist" style="display: none;">
+            Show Closing Checklist
+          </button>
+        </div>
+        <div class="totals">
+          <div class="total__item">
+            <span class="label">People</span>
+            <span id="totalPeople" class="value">0</span>
+          </div>
+          <div class="total__item">
+            <span class="label">Activities Sum</span>
+            <span id="totalActivities" class="value">0</span>
+          </div>
+          <div id="mismatchWarning" class="warning" aria-live="polite"></div>
+        </div>
+      </header>
+
+      <!-- Checklist Modal -->
+      <div id="checklistModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="checklistModalTitle">Closing Checklist</h2>
+            <button class="modal-close" id="closeModal">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="checklist">
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Give 15 minute warning
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Give 5 minute warning
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Turn off both A/Cs
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Lock both gym doors
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Pickup gym if necessary
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Lock office
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Empty fridge
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Lock Kitchen
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Check both restrooms - lights off sauna off
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Turn off Desk lamp
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Turn off outside lights
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Turn off all lights
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Bring in sign and charge battery
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Turn off all court lights
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Put all umbrellas down
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Straighten out pool furniture
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Check side gate + pool is latched shut
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Close office window
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Put keys in drawer
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Lock both computers
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Send Shift Email to Bridget + CC Mike
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Put stuff in car
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="closing-checkbox">
+                <span class="checkmark"></span>
+                Arm the alarm
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main class="layout">
+        <section class="panel panel--counters">
+          <h2 class="panel__title">Categories</h2>
+          <div id="counters" class="counters">
+            <!-- Items injected by script -->
+          </div>
+          <div class="controls">
+            <button id="clearAll" class="btn btn--ghost" type="button">Clear All</button>
+            <button id="clearAllForms" class="btn btn--ghost" type="button">Clear All Forms</button>
+          </div>
+        </section>
+
+        <section class="panel panel--activities">
+          <h2 class="panel__title">Activities Completed</h2>
+          <div class="activity-form">
+            <div class="checkbox-group">
+              <label class="checkbox-item">
+                <input type="checkbox" id="activity-hourly" value="Checked property hourly.">
+                <span class="checkmark"></span>
+                Checked property hourly
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="activity-umbrellas" value="Returned all umbrellas & pool deck furniture to proper places.">
+                <span class="checkmark"></span>
+                Returned umbrellas & pool deck furniture
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="activity-closing" value="Went through closing procedures.">
+                <span class="checkmark"></span>
+                Went through closing procedures
+              </label>
+            </div>
+            <div class="custom-activity">
+              <label for="customActivity" class="form-label">Custom Activity:</label>
+              <input type="text" id="customActivity" class="form-input" placeholder="Enter custom activity...">
+              <button type="button" id="addCustomActivity" class="btn btn--small">Add</button>
+            </div>
+            <div id="customActivitiesList" class="activities-list"></div>
+          </div>
+        </section>
+
+        <section class="panel panel--violations-issues">
+          <h2 class="panel__title">Violations & Issues with Property</h2>
+
+          <!-- Violations Section -->
+          <div class="violation-form">
+            <h3 class="subsection-title">Violations</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="violationTime" class="form-label">Time:</label>
+                <input type="time" id="violationTime" class="form-input">
+              </div>
+              <div class="form-group">
+                <label for="violationLastName" class="form-label">Last Name:</label>
+                <input type="text" id="violationLastName" class="form-input" placeholder="Last name">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="violationAddress" class="form-label">Address:</label>
+                <input type="text" id="violationAddress" class="form-input" placeholder="Address">
+              </div>
+            </div>
+            <div class="form-row form-row--full">
+              <div class="form-group">
+                <label for="violationMessage" class="form-label">Violation Message:</label>
+                <input type="text" id="violationMessage" class="form-input" placeholder="Violation description">
+              </div>
+            </div>
+            <button type="button" id="addViolation" class="btn btn--small">Add Violation</button>
+            <div id="violationsList" class="activities-list"></div>
+          </div>
+
+          <!-- Issues Section -->
+          <div class="issues-form">
+            <h3 class="subsection-title">Issues with Property</h3>
+            <label for="issueDescription" class="form-label">Issue Description:</label>
+            <input type="text" id="issueDescription" class="form-input" placeholder="e.g., Light bulb out in pool area, broken bench...">
+            <button type="button" id="addIssue" class="btn btn--small">Add Issue</button>
+            <div id="issuesList" class="activities-list"></div>
+          </div>
+        </section>
+
+        <section class="panel panel--vendors">
+          <h2 class="panel__title">Vendor Activities</h2>
+          <div class="vendor-form">
+            <label for="vendorActivity" class="form-label">Vendor Activity:</label>
+            <input type="text" id="vendorActivity" class="form-input" placeholder="Enter vendor activity...">
+            <button type="button" id="addVendorActivity" class="btn btn--small">Add</button>
+            <div id="vendorActivitiesList" class="activities-list"></div>
+          </div>
+        </section>
+
+        <section class="panel panel--email">
+          <h2 class="panel__title">Email Preview</h2>
+          <div class="email-preview">
+            <pre id="emailPreview" class="email-content"></pre>
+          </div>
+          <div class="email-actions">
+            <button type="button" id="copyEmail" class="btn btn--secondary">Copy to Clipboard</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app__footer">
+        <small>Use arrow keys to navigate between categories and Clear button. +/− keys adjust the focused category count.</small>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
